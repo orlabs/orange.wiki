@@ -29,8 +29,8 @@ You'll notice that there is not a direct path from `f` to `f′`: from the point
 So, now that you understand what a rebase is, the next step is learning how to do it. Let's say you have a fork of `edx-platform`, and you've created a branch, like so:
 
 ```shell
-$ git clone https://github.com/my-username/edx-platform.git
-$ cd edx-platform
+$ git clone https://github.com/my-username/orange.git
+$ cd orange
 $ git checkout -b my-branch
 ```
 
@@ -38,21 +38,21 @@ You've made some commits in your branch, pushed them to GitHub, and created a pu
 
 ### Add the official repo as a remote (first time only)
 
-A "remote", in Git terminology, is another clone of the repository that you can share commits with. When you forked the official `edx/edx-platform` project, you created a new Git repository called `my-username/edx-platform`, but these two repositories can share commits with each other.
+A "remote", in Git terminology, is another clone of the repository that you can share commits with. When you forked the official `sumory/orange` project, you created a new Git repository called `my-username/orange`, but these two repositories can share commits with each other.
 
-To add `edx` as a remote, run this command in your repository:
+To add `sumory` as a remote, run this command in your repository:
 ```shell
-$ git remote add edx https://github.com/edx/edx-platform.git
+$ git remote add parent https://github.com/sumory/orange.git
 ```
 
-You can verify that you did this successfully by running `$ git remote -v`: you should see `edx` in the list of remotes. **Note:** this step only needs to be performed once per clone.
+You can verify that you did this successfully by running `$ git remote -v`: you should see `parent` in the list of remotes. **Note:** this step only needs to be performed once per clone.
 
 ### Fetch the latest version of master
 
 Your computer needs to download information from GitHub about the official repo, so that it knows what's on the latest version of the `master` branch. Once you've got your remote set up, this is simple. Run this command in your repository:
 
 ```shell
-$ git fetch edx
+$ git fetch parent
 ```
 
 ### Squash your changes
@@ -72,7 +72,7 @@ where `n` is the number of commits to rebase.
 If you *don't* know how many commits are on your branch, you'll first need to find the commit that is base of your branch. You can do this by running:
 
 ```shell
-$ git merge-base my-branch edx/master
+$ git merge-base my-branch parent/master
 ```
 
 That command will return a commit hash. Use that commit hash in constructing this next command:
@@ -128,10 +128,10 @@ Save and close the file, and a moment later a new file should pop up in your edi
 
 ### Perform a rebase
 
-To rebase your branch atop of the latest version of edx-platform, run this command in your repository:
+To rebase your branch atop of the latest version of orange, run this command in your repository:
 
 ```shell
-$ git rebase edx/master
+$ git rebase parent/master
 ```
 
 Git will start replaying your commits onto the latest version of master. You may get conflicts while doing so: if you do, Git will pause and ask you to resolve the conflicts before continuing. This is exactly like resolving conflicts with a merge: you can use `git status` to see which files are in conflict, edit the files to resolve the conflicts, and then use `git add` to indicate that the conflicts have been resolved. However, instead of running `git commit`, you instead want to run `git rebase --continue` to indicate to Git that it should continue replaying your commits. If you've squashed your commits before doing this step, you'll only have to pause to resolve conflicts once -- if you didn't squash, you may have to resolve your conflicts multiple times. If you are on Git version <2.0 and you are stuck with the message "You must edit all merge conflicts and then mark them as resolved using Git add" even though you resolved and added the file, run `git diff` and try again. 
