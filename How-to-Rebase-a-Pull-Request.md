@@ -26,7 +26,7 @@ You'll notice that there is not a direct path from `f` to `f′`: from the point
 
 ## How do I rebase?
 
-So, now that you understand what a rebase is, the next step is learning how to do it. Let's say you have a fork of `edx-platform`, and you've created a branch, like so:
+So, now that you understand what a rebase is, the next step is learning how to do it. Let's say you have a fork of `orange`, and you've created a branch, like so:
 
 ```shell
 $ git clone https://github.com/my-username/orange.git
